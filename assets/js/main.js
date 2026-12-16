@@ -1,3 +1,26 @@
+// Hero glow follows mouse (subtle, human touch)
+const heroGlow = document.querySelector('#heroGlow');
+if (heroGlow) {
+  let raf = 0;
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    hero.addEventListener('mousemove', (e) => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        heroGlow.style.setProperty('--mx', `${x}%`);
+        heroGlow.style.setProperty('--my', `${y}%`);
+      });
+    });
+    hero.addEventListener('mouseleave', () => {
+      heroGlow.style.setProperty('--mx', '50%');
+      heroGlow.style.setProperty('--my', '50%');
+    });
+  }
+}
+
 // Scroll-controlled opening: shown on load, fades going down, gone until reload.
 const stage = document.querySelector('#introStage');
 const opening = document.querySelector('#opening');
@@ -59,17 +82,22 @@ if (stage && opening) {
   updateOpening();
 }
 
-// Reveal headings and cards as they enter the viewport.
+// Reveal headings and cards as they enter the viewport — with organic stagger.
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
+        // Tiny random delay for organic feel (reduced motion respected)
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const delay = prefersReduced ? 0 : Math.random() * 180;
+        setTimeout(() => {
+          entry.target.classList.add('is-visible');
+        }, delay);
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.14 });
+  }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
   revealItems.forEach((item) => revealObserver.observe(item));
 } else {
   revealItems.forEach((item) => item.classList.add('is-visible'));
