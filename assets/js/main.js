@@ -115,7 +115,7 @@ if (contactForm) {
       `الخدمة: ${formData.get('service')}`,
       formData.get('details') ? `تفاصيل: ${formData.get('details')}` : ''
     ].filter(Boolean);
-    const whatsappUrl = `https://wa.me/213797655504?text=${encodeURIComponent(lines.join('\n'))}`;
+    const whatsappUrl = `https://wa.me/213697596384?text=${encodeURIComponent(lines.join('\n'))}`;
     window.location.href = whatsappUrl;
   });
 }
