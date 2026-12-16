@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091d">
+  <title>تواصل مع حبر</title>
+  <link rel="stylesheet" href="assets/css/details.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="bar wrap">
+    <a class="brand" href="index.html">حبر</a>
+    <nav><a href="about.html">عن حبر</a><a href="services.html">الخدمات</a><a href="process.html">طريقة العمل</a></nav>
+    <a class="back" href="index.html">الرئيسية ←</a>
+  </header>
+  <main>
+    <section class="page wrap">
+      <div class="kicker">تواصل</div>
+      <h1 class="title">كل مشروع<br>يبدأ <span>بحديث.</span></h1>
+      <p class="lead">أرسل لنا التفاصيل الأساسية، وسيفتح واتساب برسالة جاهزة لبدء النقاش.</p>
+    </section>
+    <section class="section wrap">
+      <form class="contact-form" id="contactForm">
+        <label for="name">الاسم</label>
+        <input id="name" name="name" autocomplete="name" placeholder="اسمك" required>
+        <label for="phone">رقم واتساب</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="رقمك للتواصل" required>
+        <label for="service">الخدمة المطلوبة</label>
+        <select id="service" name="service" required>
+          <option value="" selected disabled>اختر الخدمة</option>
+          <option>موقع تعريفي</option>
+          <option>متجر إلكتروني</option>
+          <option>تحسين أو صيانة موقع</option>
+          <option>استشارة فيسبوك</option>
+          <option>لست متأكدًا بعد</option>
+        </select>
+        <label for="details">تفاصيل إضافية (اختياري)</label>
+        <textarea id="details" name="details" placeholder="اكتب ما تراه مهمًا"></textarea>
+        <button class="button" type="submit"><span class="btn-label">أرسل عبر واتساب</span><span class="btn-arrow">←</span></button>
+      </form>
+    </section>
+  </main>
+  <footer class="foot wrap"><span>حبر · الجزائر</span><a href="index.html">العودة إلى الرئيسية</a></footer>
+</body>
+</html>
