@@ -193,41 +193,33 @@ document.querySelectorAll('.btn, .button').forEach(btn => {
 const stats = document.querySelectorAll('.stat strong');
 stats.forEach(stat => {
   const target = stat.textContent.trim(); // e.g., "9K", "49.2K", "1.88M"
-  const isDecimal = target.includes('.');
-  // Extract numeric value (handle K, M suffixes)
-  let num = 0;
-  if (target.endsWith('K')) {
-    num = parseFloat(target) * 1000;
-  } else if (target.endsWith('M')) {
-    num = parseFloat(target) * 1000000;
-  } else {
-    num = parseFloat(target);
-  }
+  // Store original for final display
+  const finalText = target;
 
-  if (!isNaN(num)) {
-    gsap.from(stat, {
-      scrollTrigger: {
-        trigger: stat,
-        start: 'top 90%',
-        once: true
-      },
-      textContent: 0,
-      duration: isMobile ? 0.8 : 1.5,
-      ease: 'power2.out',
-      snap: { textContent: 1 },
-      onUpdate: function() {
-        const val = Math.round(this.targets()[0].textContent);
-        // Format with K/M suffix
-        if (val >= 1000000) {
-          stat.textContent = (val / 1000000).toFixed(val % 1000000 === 0 ? 0 : 2) + 'M';
-        } else if (val >= 1000) {
-          stat.textContent = (val / 1000).toFixed(val % 1000 === 0 ? 0 : 1) + 'K';
-        } else {
-          stat.textContent = val.toString();
-        }
+  gsap.from({ val: 0 }, {
+    scrollTrigger: {
+      trigger: stat,
+      start: 'top 90%',
+      once: true
+    },
+    val: parseFloat(target) * (target.endsWith('K') ? 1000 : target.endsWith('M') ? 1000000 : 1),
+    duration: isMobile ? 0.8 : 1.2,
+    ease: 'power2.out',
+    onUpdate: function() {
+      const val = this.targets()[0].val;
+      // Format with K/M suffix
+      if (val >= 1000000) {
+        stat.textContent = (val / 1000000).toFixed(val % 1000000 === 0 ? 0 : 2) + 'M';
+      } else if (val >= 1000) {
+        stat.textContent = (val / 1000).toFixed(val % 1000 === 0 ? 0 : 1) + 'K';
+      } else {
+        stat.textContent = Math.round(val).toString();
       }
-    });
-  }
+    },
+    onComplete: () => {
+      stat.textContent = finalText;
+    }
+  });
 });
 
 // ============================================
