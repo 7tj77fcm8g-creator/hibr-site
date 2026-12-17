@@ -191,7 +191,6 @@ document.querySelectorAll('.btn, .button').forEach(btn => {
 // 7. Stats counter - simple numeric animation (no GSAP for large numbers)
 // ============================================
 const stats = document.querySelectorAll('.stat strong');
-const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function animateCounter(stat, finalText) {
   if (prefersReduced) { stat.textContent = finalText; return; }
