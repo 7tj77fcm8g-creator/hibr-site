@@ -1,0 +1,10 @@
+# robots.txt for حبر
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://hibr-studio.netlify.app/sitemap.xml
+
+# Disallow private/admin paths (none currently)
+# Disallow: /admin/
+# Disallow: /private/

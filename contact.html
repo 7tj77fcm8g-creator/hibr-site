@@ -4,7 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08091d">
-  <title>تواصل مع حبر</title>
+  <title>تواصل مع حبر — ابدأ مشروعك</title>
+  <meta name="description" content="تواصل مع حبر: أرسل تفاصيل مشروعك، وسيفتح واتساب برسالة جاهزة. استوديو جزائري مستقل يصمم وينفذ مواقع ويب معاصرة.">
+  <meta name="keywords" content="تواصل، حبر، تصميم مواقع، واتساب، مشروع ويب">
+  <link rel="canonical" href="https://hibr-studio.netlify.app/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hibr-studio.netlify.app/contact.html">
+  <meta property="og:title" content="تواصل مع حبر — ابدأ مشروعك">
+  <meta property="og:description" content="تواصل مع حبر: أرسل تفاصيل مشروعك، وسيفتح واتساب برسالة جاهزة.">
+  <meta property="og:image" content="https://hibr-studio.netlify.app/assets/images/opening-craft.jpg">
+  <meta property="og:locale" content="ar_DZ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="تواصل مع حبر — ابدأ مشروعك">
+  <meta name="twitter:description" content="تواصل مع حبر: أرسل تفاصيل مشروعك، وسيفتح واتساب برسالة جاهزة.">
+  <meta name="twitter:image" content="https://hibr-studio.netlify.app/assets/images/opening-craft.jpg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="assets/css/details.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -23,7 +40,9 @@
       <p class="lead" style="margin-top:16px"><a href="https://wa.me/213697596384" style="color:var(--accent);text-decoration:underline">واتساب مباشر: +213 697 59 63 84</a></p>
     </section>
     <section class="section wrap">
-      <form class="contact-form" id="contactForm">
+      <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact">
+      <input type="hidden" name="bot-field" value="">
         <label for="name">الاسم</label>
         <input id="name" name="name" autocomplete="name" placeholder="اسمك" required>
         <label for="phone">رقم واتساب</label>

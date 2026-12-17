@@ -1,0 +1,20 @@
+{
+  "name": "حبر — نصنع حضورًا رقميًا",
+  "short_name": "حبر",
+  "description": "استوديو جزائري مستقل يصمم وينفذ مواقع ويب تجمع بين وضوح الفكرة وروح المكان",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08091d",
+  "theme_color": "#08091d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "ar",
+  "dir": "rtl"
+}
