@@ -188,35 +188,53 @@ document.querySelectorAll('.btn, .button').forEach(btn => {
 });
 
 // ============================================
-// 7. Stats counter - numeric animation with formatting
+// 7. Stats counter - simple numeric animation (no GSAP for large numbers)
 // ============================================
 const stats = document.querySelectorAll('.stat strong');
-stats.forEach(stat => {
-  const finalText = stat.textContent.trim(); // e.g., "9K", "49.2K", "1.88M"
-  // Parse target numeric value
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animateCounter(stat, finalText) {
+  if (prefersReduced) { stat.textContent = finalText; return; }
+  
   let targetVal = 0;
   if (finalText.endsWith('K')) targetVal = parseFloat(finalText) * 1000;
   else if (finalText.endsWith('M')) targetVal = parseFloat(finalText) * 1000000;
   else targetVal = parseFloat(finalText);
 
-  gsap.from({ v: 0 }, {
-    scrollTrigger: {
-      trigger: stat,
-      start: 'top 90%',
-      once: true
-    },
-    v: targetVal,
-    duration: isMobile ? 0.6 : 0.8,
-    ease: 'power2.out',
-    onUpdate: function() {
-      const val = this.targets()[0].v;
-      if (val >= 1000000) stat.textContent = (val / 1000000).toFixed(2).replace(/\.00$/, '') + 'M';
-      else if (val >= 1000) stat.textContent = (val / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
-      else stat.textContent = Math.round(val).toString();
-    },
-    onComplete: () => { stat.textContent = finalText; }
-  });
-});
+  const duration = 800; // ms
+  const startTime = performance.now();
+  
+  function tick(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+    const val = targetVal * eased;
+    
+    if (val >= 1000000) stat.textContent = (val / 1000000).toFixed(2).replace(/\.00$/, '') + 'M';
+    else if (val >= 1000) stat.textContent = (val / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+    else stat.textContent = Math.round(val).toString();
+    
+    if (progress < 1) requestAnimationFrame(tick);
+    else stat.textContent = finalText;
+  }
+  requestAnimationFrame(tick);
+}
+
+// IntersectionObserver for stats
+if ('IntersectionObserver' in window) {
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const stat = entry.target.querySelector('strong');
+        const finalText = stat.textContent.trim();
+        animateCounter(stat, finalText);
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5, rootMargin: '0px 0px -50px 0px' });
+  
+  document.querySelectorAll('.stat').forEach(stat => statsObserver.observe(stat));
+}
 
 // ============================================
 // 8. Mobile navigation
