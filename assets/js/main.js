@@ -192,34 +192,21 @@ document.querySelectorAll('.btn, .button').forEach(btn => {
 // ============================================
 const stats = document.querySelectorAll('.stat strong');
 stats.forEach(stat => {
-  const target = stat.textContent.trim(); // e.g., "9K", "49.2K", "1.88M"
-  // Store original for final display
-  const finalText = target;
-
-  gsap.from({ val: 0 }, {
-    scrollTrigger: {
-      trigger: stat,
-      start: 'top 90%',
-      once: true
-    },
-    val: parseFloat(target) * (target.endsWith('K') ? 1000 : target.endsWith('M') ? 1000000 : 1),
-    duration: isMobile ? 0.8 : 1.2,
-    ease: 'power2.out',
-    onUpdate: function() {
-      const val = this.targets()[0].val;
-      // Format with K/M suffix
-      if (val >= 1000000) {
-        stat.textContent = (val / 1000000).toFixed(val % 1000000 === 0 ? 0 : 2) + 'M';
-      } else if (val >= 1000) {
-        stat.textContent = (val / 1000).toFixed(val % 1000 === 0 ? 0 : 1) + 'K';
-      } else {
-        stat.textContent = Math.round(val).toString();
-      }
-    },
-    onComplete: () => {
-      stat.textContent = finalText;
+  const finalText = stat.textContent.trim(); // e.g., "9K", "49.2K", "1.88M"
+  // Animate from empty to final text using GSAP TextPlugin
+  gsap.fromTo(stat, 
+    { textContent: '' }, 
+    {
+      scrollTrigger: {
+        trigger: stat,
+        start: 'top 90%',
+        once: true
+      },
+      textContent: finalText,
+      duration: isMobile ? 0.6 : 0.8,
+      ease: 'power2.out'
     }
-  });
+  );
 });
 
 // ============================================
