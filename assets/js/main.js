@@ -188,25 +188,34 @@ document.querySelectorAll('.btn, .button').forEach(btn => {
 });
 
 // ============================================
-// 7. Stats counter - SIMPLIFIED on mobile
+// 7. Stats counter - numeric animation with formatting
 // ============================================
 const stats = document.querySelectorAll('.stat strong');
 stats.forEach(stat => {
   const finalText = stat.textContent.trim(); // e.g., "9K", "49.2K", "1.88M"
-  // Animate from empty to final text using GSAP TextPlugin
-  gsap.fromTo(stat, 
-    { textContent: '' }, 
-    {
-      scrollTrigger: {
-        trigger: stat,
-        start: 'top 90%',
-        once: true
-      },
-      textContent: finalText,
-      duration: isMobile ? 0.6 : 0.8,
-      ease: 'power2.out'
-    }
-  );
+  // Parse target numeric value
+  let targetVal = 0;
+  if (finalText.endsWith('K')) targetVal = parseFloat(finalText) * 1000;
+  else if (finalText.endsWith('M')) targetVal = parseFloat(finalText) * 1000000;
+  else targetVal = parseFloat(finalText);
+
+  gsap.from({ v: 0 }, {
+    scrollTrigger: {
+      trigger: stat,
+      start: 'top 90%',
+      once: true
+    },
+    v: targetVal,
+    duration: isMobile ? 0.6 : 0.8,
+    ease: 'power2.out',
+    onUpdate: function() {
+      const val = this.targets()[0].v;
+      if (val >= 1000000) stat.textContent = (val / 1000000).toFixed(2).replace(/\.00$/, '') + 'M';
+      else if (val >= 1000) stat.textContent = (val / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+      else stat.textContent = Math.round(val).toString();
+    },
+    onComplete: () => { stat.textContent = finalText; }
+  });
 });
 
 // ============================================
